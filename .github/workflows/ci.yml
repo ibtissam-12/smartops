@@ -9,7 +9,7 @@ name: CI
 # on ignore les changements qui ne touchent pas le code (README, docs).
 on:
   push:
-    branches: [main, devops]   # à chaque push sur ces branches
+    branches: [main, devops, cd]   # à chaque push sur ces branches
     paths-ignore:
       - '**/README.md'
       - 'docs/**'
@@ -212,3 +212,61 @@ jobs:
         with:
           name: manifests
           path: rendered.yaml
+
+  # -------------------------------------------------------------------
+  # JOB CD : déployer sur un cluster kind temporaire et tester
+  # (sur push seulement : les images ne sont pas publiées sur pull request)
+  # -------------------------------------------------------------------
+  deploy:
+    name: Déployer sur Kubernetes (kind)
+    if: github.event_name == 'push'
+    needs: [build-scan-push, kustomize]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Créer le cluster
+        uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: smartops
+          config: kind-config.yaml
+
+      - name: Donner accès aux images GHCR
+        run: |
+          kubectl create secret docker-registry ghcr \
+            --docker-server=ghcr.io \
+            --docker-username=${{ github.actor }} \
+            --docker-password=${{ secrets.GITHUB_TOKEN }}
+          kubectl patch serviceaccount default -p '{"imagePullSecrets":[{"name":"ghcr"}]}'
+
+      - name: Déployer les images de ce commit
+        run: |
+          sed -i "s/newTag: devops/newTag: ${{ github.sha }}/" k8s/overlays/ci/kustomization.yaml
+          kubectl apply -k k8s/overlays/ci
+          kubectl wait --for=condition=available deployment --all --timeout=600s
+          kubectl get pods -o wide
+
+      - name: Tester une commande complète
+        run: |
+          kubectl port-forward service/frontend 8080:80 > /dev/null &
+          sleep 5
+          curl -fsS -c jar -b jar http://localhost:8080 > /dev/null
+          curl -fsS -c jar -b jar -d product_id=OLJCESPC7Z -d quantity=1 http://localhost:8080/cart > /dev/null
+          curl -fsS -c jar -b jar http://localhost:8080/cart/checkout \
+            -d email=test@example.com -d street_address=Rue1 -d zip_code=20000 \
+            -d city=Casablanca -d state=CS -d country=Maroc \
+            -d credit_card_number=4432801561520454 \
+            -d credit_card_expiration_month=1 -d credit_card_expiration_year=2030 \
+            -d credit_card_cvv=672 > order.html
+          grep -q "Your order is complete" order.html && echo "Commande OK"
+
+      - name: Diagnostic en cas d'échec
+        if: failure()
+        run: |
+          kubectl get pods -o wide
+          kubectl describe pods
+          kubectl get events --sort-by=.lastTimestamp
