@@ -270,3 +270,23 @@ jobs:
           kubectl get pods -o wide
           kubectl describe pods
           kubectl get events --sort-by=.lastTimestamp
+
+  # -------------------------------------------------------------------
+  # Validation du code Terraform (idée reprise de terraform-validate-ci de Google)
+  # -------------------------------------------------------------------
+  terraform-validate:
+    name: Valider Terraform
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format
+        run: terraform fmt -check -recursive
+      - name: Init (sans backend)
+        run: terraform init -backend=false
+      - name: Validate
+        run: terraform validate
