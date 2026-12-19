@@ -1,0 +1,158 @@
+﻿LAST SEEN   TYPE      REASON                    OBJECT                                        MESSAGE
+43m         Normal    Starting                  node/smartops-control-plane                   
+17h         Normal    Scheduled                 pod/cartservice-876779577-rqmgj               Successfully assigned default/cartservice-876779577-rqmgj to smartops-control-plane
+17h         Normal    SuccessfulCreate          replicaset/cartservice-876779577              Created pod: cartservice-876779577-rqmgj
+17h         Normal    Scheduled                 pod/checkoutservice-79d746d68c-gmr7r          Successfully assigned default/checkoutservice-79d746d68c-gmr7r to smartops-control-plane
+17h         Normal    Scheduled                 pod/adservice-86bb4f9f54-kq6vt                Successfully assigned default/adservice-86bb4f9f54-kq6vt to smartops-control-plane
+17h         Normal    ScalingReplicaSet         deployment/cartservice                        Scaled up replica set cartservice-876779577 from 0 to 1
+17h         Normal    SuccessfulCreate          replicaset/checkoutservice-79d746d68c         Created pod: checkoutservice-79d746d68c-gmr7r
+17h         Normal    ScalingReplicaSet         deployment/checkoutservice                    Scaled up replica set checkoutservice-79d746d68c from 0 to 1
+17h         Normal    ScalingReplicaSet         deployment/currencyservice                    Scaled up replica set currencyservice-7c6d8ffff from 0 to 1
+17h         Normal    SuccessfulCreate          replicaset/adservice-86bb4f9f54               Created pod: adservice-86bb4f9f54-kq6vt
+17h         Normal    ScalingReplicaSet         deployment/adservice                          Scaled up replica set adservice-86bb4f9f54 from 0 to 1
+17h         Normal    Scheduled                 pod/emailservice-77cb789bbd-9pc5h             Successfully assigned default/emailservice-77cb789bbd-9pc5h to smartops-control-plane
+17h         Normal    SuccessfulCreate          replicaset/frontend-5569dc6d7                 Created pod: frontend-5569dc6d7-nx2b5
+17h         Normal    SuccessfulCreate          replicaset/frontend-5569dc6d7                 Created pod: frontend-5569dc6d7-82857
+17h         Normal    SuccessfulCreate          replicaset/currencyservice-7c6d8ffff          Created pod: currencyservice-7c6d8ffff-z2fwt
+17h         Normal    Scheduled                 pod/frontend-5569dc6d7-82857                  Successfully assigned default/frontend-5569dc6d7-82857 to smartops-control-plane
+17h         Normal    Scheduled                 pod/currencyservice-7c6d8ffff-z2fwt           Successfully assigned default/currencyservice-7c6d8ffff-z2fwt to smartops-control-plane
+17h         Normal    ScalingReplicaSet         deployment/frontend                           Scaled up replica set frontend-5569dc6d7 from 0 to 2
+17h         Normal    ScalingReplicaSet         deployment/paymentservice                     Scaled up replica set paymentservice-789848c4bc from 0 to 1
+17h         Normal    Scheduled                 pod/frontend-5569dc6d7-nx2b5                  Successfully assigned default/frontend-5569dc6d7-nx2b5 to smartops-control-plane
+17h         Normal    ScalingReplicaSet         deployment/emailservice                       Scaled up replica set emailservice-77cb789bbd from 0 to 1
+17h         Normal    SuccessfulCreate          replicaset/emailservice-77cb789bbd            Created pod: emailservice-77cb789bbd-9pc5h
+17h         Normal    ScalingReplicaSet         deployment/recommendationservice              Scaled up replica set recommendationservice-6f86db8ccd from 0 to 1
+17h         Normal    SuccessfulCreate          replicaset/paymentservice-789848c4bc          Created pod: paymentservice-789848c4bc-wqmhh
+17h         Normal    Scheduled                 pod/productcatalogservice-86c796ff85-cnjsj    Successfully assigned default/productcatalogservice-86c796ff85-cnjsj to smartops-control-plane
+17h         Normal    SuccessfulCreate          replicaset/productcatalogservice-86c796ff85   Created pod: productcatalogservice-86c796ff85-cnjsj
+17h         Normal    ScalingReplicaSet         deployment/productcatalogservice              Scaled up replica set productcatalogservice-86c796ff85 from 0 to 1
+17h         Normal    Scheduled                 pod/recommendationservice-6f86db8ccd-vflzp    Successfully assigned default/recommendationservice-6f86db8ccd-vflzp to smartops-control-plane
+17h         Normal    ScalingReplicaSet         deployment/redis-cart                         Scaled up replica set redis-cart-679b5b5f7f from 0 to 1
+17h         Normal    Scheduled                 pod/paymentservice-789848c4bc-wqmhh           Successfully assigned default/paymentservice-789848c4bc-wqmhh to smartops-control-plane
+17h         Normal    SuccessfulCreate          replicaset/recommendationservice-6f86db8ccd   Created pod: recommendationservice-6f86db8ccd-vflzp
+17h         Normal    SuccessfulCreate          replicaset/shippingservice-6dd7c6d49d         Created pod: shippingservice-6dd7c6d49d-vjh5b
+17h         Normal    Created                   pod/cartservice-876779577-rqmgj               Container created
+17h         Normal    Scheduled                 pod/shippingservice-6dd7c6d49d-vjh5b          Successfully assigned default/shippingservice-6dd7c6d49d-vjh5b to smartops-control-plane
+17h         Normal    Pulled                    pod/adservice-86bb4f9f54-kq6vt                Container image "smartops/adservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Pulled                    pod/cartservice-876779577-rqmgj               Container image "smartops/cartservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Scheduled                 pod/redis-cart-679b5b5f7f-gd7qn               Successfully assigned default/redis-cart-679b5b5f7f-gd7qn to smartops-control-plane
+17h         Normal    SuccessfulCreate          replicaset/redis-cart-679b5b5f7f              Created pod: redis-cart-679b5b5f7f-gd7qn
+17h         Normal    Created                   pod/adservice-86bb4f9f54-kq6vt                Container created
+17h         Normal    ScalingReplicaSet         deployment/shippingservice                    Scaled up replica set shippingservice-6dd7c6d49d from 0 to 1
+17h         Normal    Pulled                    pod/checkoutservice-79d746d68c-gmr7r          Container image "smartops/checkoutservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Pulled                    pod/paymentservice-789848c4bc-wqmhh           Container image "smartops/paymentservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Created                   pod/paymentservice-789848c4bc-wqmhh           Container created
+17h         Normal    Created                   pod/checkoutservice-79d746d68c-gmr7r          Container created
+17h         Normal    Started                   pod/adservice-86bb4f9f54-kq6vt                Container started
+17h         Normal    Started                   pod/cartservice-876779577-rqmgj               Container started
+17h         Normal    Pulled                    pod/frontend-5569dc6d7-82857                  Container image "smartops/frontend:dev" already present on machine and can be accessed by the pod
+17h         Normal    Created                   pod/frontend-5569dc6d7-82857                  Container created
+17h         Normal    Pulled                    pod/emailservice-77cb789bbd-9pc5h             Container image "smartops/emailservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Created                   pod/emailservice-77cb789bbd-9pc5h             Container created
+17h         Normal    Pulled                    pod/productcatalogservice-86c796ff85-cnjsj    Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Pulled                    pod/shippingservice-6dd7c6d49d-vjh5b          Container image "smartops/shippingservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Started                   pod/checkoutservice-79d746d68c-gmr7r          Container started
+17h         Normal    Pulled                    pod/currencyservice-7c6d8ffff-z2fwt           Container image "smartops/currencyservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Started                   pod/paymentservice-789848c4bc-wqmhh           Container started
+17h         Normal    Created                   pod/currencyservice-7c6d8ffff-z2fwt           Container created
+17h         Normal    Pulled                    pod/recommendationservice-6f86db8ccd-vflzp    Container image "smartops/recommendationservice:dev" already present on machine and can be accessed by the pod
+17h         Normal    Created                   pod/recommendationservice-6f86db8ccd-vflzp    Container created
+17h         Normal    Created                   pod/shippingservice-6dd7c6d49d-vjh5b          Container created
+17h         Normal    Created                   pod/productcatalogservice-86c796ff85-cnjsj    Container created
+17h         Warning   Unhealthy                 pod/checkoutservice-79d746d68c-gmr7r          Readiness probe failed: timeout: failed to connect service "10.244.0.7:5050" within 1s: context deadline exceeded
+17h         Normal    Pulling                   pod/redis-cart-679b5b5f7f-gd7qn               Pulling image "redis:alpine"
+17h         Normal    Pulled                    pod/frontend-5569dc6d7-nx2b5                  Container image "smartops/frontend:dev" already present on machine and can be accessed by the pod
+17h         Normal    Started                   pod/emailservice-77cb789bbd-9pc5h             Container started
+17h         Normal    Started                   pod/currencyservice-7c6d8ffff-z2fwt           Container started
+17h         Normal    Created                   pod/frontend-5569dc6d7-nx2b5                  Container created
+17h         Normal    Started                   pod/productcatalogservice-86c796ff85-cnjsj    Container started
+17h         Warning   Unhealthy                 pod/paymentservice-789848c4bc-wqmhh           Readiness probe failed: timeout: failed to connect service "10.244.0.9:50051" within 1s: context deadline exceeded
+17h         Warning   Unhealthy                 pod/frontend-5569dc6d7-82857                  Readiness probe failed: Get "http://10.244.0.11:8080/_healthz": dial tcp 10.244.0.11:8080: connect: connection refused
+17h         Normal    Started                   pod/frontend-5569dc6d7-82857                  Container started
+17h         Warning   Unhealthy                 pod/productcatalogservice-86c796ff85-cnjsj    Readiness probe failed: timeout: failed to connect service "10.244.0.13:3550" within 1s: context deadline exceeded
+17h         Normal    Started                   pod/recommendationservice-6f86db8ccd-vflzp    Container started
+17h         Normal    Started                   pod/shippingservice-6dd7c6d49d-vjh5b          Container started
+17h         Warning   Unhealthy                 pod/frontend-5569dc6d7-nx2b5                  Readiness probe failed: Get "http://10.244.0.12:8080/_healthz": dial tcp 10.244.0.12:8080: connect: connection refused
+17h         Normal    Started                   pod/frontend-5569dc6d7-nx2b5                  Container started
+17h         Warning   Unhealthy                 pod/shippingservice-6dd7c6d49d-vjh5b          Readiness probe failed: timeout: failed to connect service "10.244.0.16:50051" within 1s: context deadline exceeded
+17h         Warning   Unhealthy                 pod/currencyservice-7c6d8ffff-z2fwt           Readiness probe failed: timeout: failed to connect service "10.244.0.10:7000" within 1s: context deadline exceeded
+17h         Warning   Unhealthy                 pod/emailservice-77cb789bbd-9pc5h             Readiness probe failed: timeout: failed to connect service "10.244.0.8:8080" within 1s: context deadline exceeded
+17h         Warning   Unhealthy                 pod/recommendationservice-6f86db8ccd-vflzp    Readiness probe failed: timeout: failed to connect service "10.244.0.14:8080" within 1s: context deadline exceeded
+17h         Warning   Unhealthy                 pod/cartservice-876779577-rqmgj               Readiness probe failed: timeout: failed to connect service "10.244.0.6:7070" within 1s: context deadline exceeded
+17h         Normal    Pulled                    pod/redis-cart-679b5b5f7f-gd7qn               Successfully pulled image "redis:alpine" in 19.327s (19.327s including waiting). Image size: 45437406 bytes.
+17h         Normal    Created                   pod/redis-cart-679b5b5f7f-gd7qn               Container created
+17h         Normal    Started                   pod/redis-cart-679b5b5f7f-gd7qn               Container started
+17h         Warning   Unhealthy                 pod/redis-cart-679b5b5f7f-gd7qn               Readiness probe failed: dial tcp 10.244.0.15:6379: connect: connection refused
+17h         Warning   Unhealthy                 pod/adservice-86bb4f9f54-kq6vt                Readiness probe failed: timeout: failed to connect service "10.244.0.5:9555" within 1s: context deadline exceeded
+43m         Normal    NodeHasSufficientMemory   node/smartops-control-plane                   Node smartops-control-plane status is now: NodeHasSufficientMemory
+43m         Normal    NodeAllocatableEnforced   node/smartops-control-plane                   Updated Node Allocatable limit across pods
+43m         Normal    NodeHasSufficientPID      node/smartops-control-plane                   Node smartops-control-plane status is now: NodeHasSufficientPID
+43m         Normal    Starting                  node/smartops-control-plane                   Starting kubelet.
+43m         Normal    NodeHasNoDiskPressure     node/smartops-control-plane                   Node smartops-control-plane status is now: NodeHasNoDiskPressure
+43m         Warning   Rebooted                  node/smartops-control-plane                   Node smartops-control-plane has been rebooted, boot id: b56a503d-648f-4e96-bc21-3a5335b5012a
+43m         Normal    SandboxChanged            pod/emailservice-77cb789bbd-9pc5h             Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/frontend-5569dc6d7-nx2b5                  Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/recommendationservice-6f86db8ccd-vflzp    Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/shippingservice-6dd7c6d49d-vjh5b          Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/paymentservice-789848c4bc-wqmhh           Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/cartservice-876779577-rqmgj               Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/productcatalogservice-86c796ff85-cnjsj    Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/redis-cart-679b5b5f7f-gd7qn               Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/checkoutservice-79d746d68c-gmr7r          Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/currencyservice-7c6d8ffff-z2fwt           Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/frontend-5569dc6d7-82857                  Pod sandbox changed, it will be killed and re-created.
+43m         Normal    SandboxChanged            pod/adservice-86bb4f9f54-kq6vt                Pod sandbox changed, it will be killed and re-created.
+43m         Normal    Created                   pod/emailservice-77cb789bbd-9pc5h             Container created
+43m         Normal    Pulled                    pod/checkoutservice-79d746d68c-gmr7r          Container image "smartops/checkoutservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/checkoutservice-79d746d68c-gmr7r          Container created
+43m         Normal    Pulled                    pod/cartservice-876779577-rqmgj               Container image "smartops/cartservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Pulled                    pod/emailservice-77cb789bbd-9pc5h             Container image "smartops/emailservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/cartservice-876779577-rqmgj               Container created
+43m         Normal    Created                   pod/redis-cart-679b5b5f7f-gd7qn               Container created
+43m         Normal    Created                   pod/frontend-5569dc6d7-82857                  Container created
+43m         Normal    Pulled                    pod/frontend-5569dc6d7-82857                  Container image "smartops/frontend:dev" already present on machine and can be accessed by the pod
+43m         Normal    Pulled                    pod/frontend-5569dc6d7-nx2b5                  Container image "smartops/frontend:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/frontend-5569dc6d7-nx2b5                  Container created
+43m         Normal    Created                   pod/currencyservice-7c6d8ffff-z2fwt           Container created
+43m         Normal    Pulled                    pod/currencyservice-7c6d8ffff-z2fwt           Container image "smartops/currencyservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/productcatalogservice-86c796ff85-cnjsj    Container created
+43m         Normal    Started                   pod/checkoutservice-79d746d68c-gmr7r          Container started
+43m         Normal    Pulled                    pod/productcatalogservice-86c796ff85-cnjsj    Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Pulled                    pod/recommendationservice-6f86db8ccd-vflzp    Container image "smartops/recommendationservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/recommendationservice-6f86db8ccd-vflzp    Container created
+43m         Normal    Started                   pod/recommendationservice-6f86db8ccd-vflzp    Container started
+43m         Normal    Pulled                    pod/adservice-86bb4f9f54-kq6vt                Container image "smartops/adservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/shippingservice-6dd7c6d49d-vjh5b          Container created
+43m         Normal    Pulled                    pod/shippingservice-6dd7c6d49d-vjh5b          Container image "smartops/shippingservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/adservice-86bb4f9f54-kq6vt                Container created
+43m         Normal    Started                   pod/adservice-86bb4f9f54-kq6vt                Container started
+43m         Normal    Started                   pod/emailservice-77cb789bbd-9pc5h             Container started
+43m         Normal    Pulled                    pod/paymentservice-789848c4bc-wqmhh           Container image "smartops/paymentservice:dev" already present on machine and can be accessed by the pod
+43m         Normal    Created                   pod/paymentservice-789848c4bc-wqmhh           Container created
+43m         Normal    Started                   pod/cartservice-876779577-rqmgj               Container started
+43m         Normal    Pulled                    pod/redis-cart-679b5b5f7f-gd7qn               Container image "redis:alpine" already present on machine and can be accessed by the pod
+43m         Normal    Started                   pod/paymentservice-789848c4bc-wqmhh           Container started
+43m         Normal    Started                   pod/frontend-5569dc6d7-82857                  Container started
+43m         Normal    Started                   pod/redis-cart-679b5b5f7f-gd7qn               Container started
+43m         Warning   Unhealthy                 pod/redis-cart-679b5b5f7f-gd7qn               Readiness probe failed: dial tcp 10.244.0.13:6379: connect: connection refused
+43m         Normal    Started                   pod/shippingservice-6dd7c6d49d-vjh5b          Container started
+43m         Warning   Unhealthy                 pod/frontend-5569dc6d7-82857                  Readiness probe failed: Get "http://10.244.0.10:8080/_healthz": dial tcp 10.244.0.10:8080: connect: connection refused
+43m         Normal    Started                   pod/productcatalogservice-86c796ff85-cnjsj    Container started
+43m         Normal    Started                   pod/frontend-5569dc6d7-nx2b5                  Container started
+43m         Normal    Started                   pod/currencyservice-7c6d8ffff-z2fwt           Container started
+43m         Warning   Unhealthy                 pod/productcatalogservice-86c796ff85-cnjsj    Readiness probe failed: timeout: failed to connect service "10.244.0.9:3550" within 1s: context deadline exceeded
+43m         Warning   Unhealthy                 pod/currencyservice-7c6d8ffff-z2fwt           Readiness probe failed: timeout: failed to connect service "10.244.0.7:7000" within 1s: context deadline exceeded
+43m         Warning   Unhealthy                 pod/cartservice-876779577-rqmgj               Readiness probe failed: timeout: failed to connect service "10.244.0.4:7070" within 1s: context deadline exceeded
+43m         Warning   Unhealthy                 pod/recommendationservice-6f86db8ccd-vflzp    Readiness probe failed: timeout: failed to connect service "10.244.0.11:8080" within 1s: context deadline exceeded
+43m         Warning   Unhealthy                 pod/emailservice-77cb789bbd-9pc5h             Readiness probe failed: timeout: failed to connect service "10.244.0.5:8080" within 1s: context deadline exceeded
+43m         Normal    RegisteredNode            node/smartops-control-plane                   Node smartops-control-plane event: Registered Node smartops-control-plane in Controller
+9m33s       Normal    SuccessfulCreate          replicaset/emailservice-57475f7885            Created pod: emailservice-57475f7885-x75rx
+9m33s       Normal    ScalingReplicaSet         deployment/emailservice                       Scaled up replica set emailservice-57475f7885 from 0 to 1
+9m33s       Normal    Scheduled                 pod/emailservice-57475f7885-x75rx             Successfully assigned default/emailservice-57475f7885-x75rx to smartops-control-plane
+7m45s       Normal    Pulling                   pod/emailservice-57475f7885-x75rx             Pulling image "smartops/emailservice:inexistante"
+7m44s       Warning   Failed                    pod/emailservice-57475f7885-x75rx             Failed to pull image "smartops/emailservice:inexistante": failed to pull and unpack image "docker.io/smartops/emailservice:inexistante": failed to resolve reference "docker.io/smartops/emailservice:inexistante": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+7m44s       Warning   Failed                    pod/emailservice-57475f7885-x75rx             Error: ErrImagePull
+6m39s       Normal    BackOff                   pod/emailservice-57475f7885-x75rx             Back-off pulling image "smartops/emailservice:inexistante"
+6m39s       Warning   Failed                    pod/emailservice-57475f7885-x75rx             Error: ImagePullBackOff
+6m38s       Normal    ScalingReplicaSet         deployment/emailservice                       Scaled down replica set emailservice-57475f7885 from 1 to 0
+6m38s       Normal    SuccessfulDelete          replicaset/emailservice-57475f7885            Deleted pod: emailservice-57475f7885-x75rx

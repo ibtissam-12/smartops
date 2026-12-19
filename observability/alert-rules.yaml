@@ -1,0 +1,72 @@
+# SmartOps - J5 : règles d'alerte pour la boutique (namespace "default")
+# Application :  kubectl apply -f observability/alert-rules.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: smartops-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: smartops.disponibilite
+      rules:
+        # Un pod n'est pas prêt depuis plus d'une minute
+        - alert: PodNonPret
+          expr: kube_pod_status_ready{namespace="default", condition="false"} == 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod {{ $labels.pod }} non prêt"
+            description: "Le pod {{ $labels.pod }} n'est pas prêt depuis plus d'une minute."
+
+        # Moins de réplicas disponibles que demandé
+        - alert: DeploymentIndisponible
+          expr: kube_deployment_status_replicas_available{namespace="default"} < kube_deployment_spec_replicas{namespace="default"}
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Déploiement {{ $labels.deployment }} incomplet"
+            description: "{{ $labels.deployment }} a moins de réplicas disponibles que demandé."
+
+        # Un conteneur redémarre en boucle
+        - alert: RedemarragesRepetes
+          expr: increase(kube_pod_container_status_restarts_total{namespace="default"}[10m]) > 2
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Redémarrages répétés : {{ $labels.pod }}"
+            description: "Le conteneur {{ $labels.container }} du pod {{ $labels.pod }} a redémarré plus de 2 fois en 10 minutes."
+
+    - name: smartops.ressources
+      rules:
+        # Mémoire utilisée / limite mémoire du conteneur
+        - alert: MemoireProcheLimite
+          expr: |
+            container_memory_working_set_bytes{namespace="default", container!="", container!="POD"}
+              / on(namespace, pod, container)
+            kube_pod_container_resource_limits{namespace="default", resource="memory"}
+              > 0.8
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Mémoire proche de la limite : {{ $labels.pod }}"
+            description: "Le conteneur {{ $labels.container }} utilise plus de 80 % de sa limite mémoire (risque d'arrêt par manque de mémoire)."
+
+        # Surveillance renforcée du service le plus proche de sa limite lors des mesures de départ
+        - alert: CurrencyServiceMemoireElevee
+          expr: |
+            container_memory_working_set_bytes{namespace="default", pod=~"currencyservice-.*", container!="", container!="POD"}
+              / on(namespace, pod, container)
+            kube_pod_container_resource_limits{namespace="default", pod=~"currencyservice-.*", resource="memory"}
+              > 0.7
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "currencyservice utilise plus de 70 % de sa mémoire"
+            description: "Service identifié comme le plus proche de sa limite dans les mesures de départ."

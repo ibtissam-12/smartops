@@ -1,0 +1,67 @@
+# SmartOps - J5 : kube-prometheus-stack allégé pour un cluster kind local (portable limité)
+# Installation :
+#   helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace -f observability/values-kind.yaml
+
+# --- Composants du plan de contrôle non exposés par kind : on les désactive,
+#     sinon ils génèrent de fausses alertes (cibles injoignables)
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeScheduler: false
+    kubeProxy: false
+
+# --- Inutile ici : les métriques par pod viennent de cAdvisor (kubelet) et de kube-state-metrics
+nodeExporter:
+  enabled: false
+
+# --- Prometheus : rétention courte et mémoire bornée
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+      limits:
+        memory: 800Mi
+    # lit toutes les règles et tous les tableaux de bord déposés dans le cluster
+    ruleSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 50Mi
+      limits:
+        memory: 128Mi
+
+grafana:
+  # 256 Mi était trop juste : le conteneur Grafana a été arrêté par manque de mémoire (OOMKilled)
+  resources:
+    requests:
+      cpu: 50m
+      memory: 192Mi
+    limits:
+      memory: 512Mi
+  sidecar:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
+    dashboards:
+      enabled: true
+      label: grafana_dashboard   # tout ConfigMap portant ce label devient un tableau de bord
