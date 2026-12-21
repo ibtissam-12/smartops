@@ -1,0 +1,24 @@
+{
+  "resume": "Un déploiement de service SmartOps est à l'état arreté avec une alerte de service arrêté.",
+  "cause_probable": "Le déploiement de SmartOps n'a pas été lancé correctement.",
+  "preuves": [
+    {
+      "id": "E02",
+      "pourquoi": "Le déploiement SmartOps n'a pas de répliques."
+    },
+    {
+      "id": "E07",
+      "pourquoi": "Une alerte ServiceArrete est en état firing."
+    }
+  ],
+  "gravite": "faible",
+  "correction_proposee": [
+    {
+      "commande": "kubectl rollout restart deployment productcatalogservice",
+      "explication": "Réinitialiser le déploiement pour tenter de le relancer."
+    }
+  ],
+  "verification": "Vérifier que le déploiement est en état de relance et que les répliques sont bien créées.",
+  "confiance": "faible",
+  "limites": "Il est possible que d'autres services soient en état d'arrêt, mais ce n'est pas confirmé par les preuves."
+}

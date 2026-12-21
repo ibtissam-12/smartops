@@ -1,0 +1,36 @@
+{
+  "resume": "Le service emailservice rencontre un problème d'image non disponible ou inaccessible.",
+  "cause_probable": "Le déploiement emailservice utilise une image non existante ou inaccessible.",
+  "preuves": [
+    {
+      "id": "E04",
+      "pourquoi": "L'image 'smartops/emailservice:inexistante' n'existe pas ou nécessite une autorisation supplémentaire."
+    },
+    {
+      "id": "E05",
+      "pourquoi": "Le pod emailservice-57475f7885-76qhh a échoué lors de l'essai de récupération de l'image."
+    },
+    {
+      "id": "E07",
+      "pourquoi": "L'image 'smartops/emailservice:inexistante' a été marquée comme non disponible."
+    },
+    {
+      "id": "E09",
+      "pourquoi": "Le pod emailservice-57475f7885-76qhh est en état ImagePullBackOff."
+    },
+    {
+      "id": "E11",
+      "pourquoi": "Le pod emailservice-57475f7885-76qhh a été marqué comme non disponible par l'alerte KubeContainerWaiting."
+    }
+  ],
+  "gravite": "moyenne",
+  "correction_proposee": [
+    {
+      "commande": "kubectl delete pod emailservice-57475f7885-76qhh",
+      "explication": "Supprimer le pod en état ImagePullBackOff pour permettre la création d'un nouveau pod."
+    }
+  ],
+  "verification": "Vérifier que le pod emailservice-57475f7885-76qhh n'est plus en état ImagePullBackOff.",
+  "confiance": "moyenne",
+  "limites": "Il est possible qu'il y ait d'autres pods en état ImagePullBackOff qui pourraient être affectés."
+}

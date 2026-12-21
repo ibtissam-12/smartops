@@ -1,0 +1,8 @@
+﻿kubectl : Error from server (BadRequest): container "server" in pod "emailservice-57475f7885-76qhh" is waiting to 
+start: trying and failing to pull image
+Au caractère C:\Users\PC\Documents\Projets\smartops\chaos\panne.ps1:66 : 9
++         kubectl logs $p --tail=80 2>&1              | Out-File -Encod ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error from serv...g to pull image:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

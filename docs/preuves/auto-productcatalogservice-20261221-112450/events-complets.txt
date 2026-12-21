@@ -1,0 +1,5 @@
+LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+49m         Warning   Unhealthy           pod/adservice-86bb4f9f54-kq6vt                Readiness probe failed: timeout: failed to connect service "10.244.0.21:9555" within 1s: context deadline exceeded
+2m33s       Normal    Killing             pod/productcatalogservice-86c796ff85-2rm8f    Stopping container server
+2m33s       Normal    SuccessfulDelete    replicaset/productcatalogservice-86c796ff85   Deleted pod: productcatalogservice-86c796ff85-2rm8f
+2m33s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-86c796ff85 from 1 to 0

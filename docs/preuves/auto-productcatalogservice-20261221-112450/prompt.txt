@@ -1,0 +1,34 @@
+Tu es un assistant d'exploitation Kubernetes. Tu diagnostiques un incident en analysant UNIQUEMENT les preuves numerotees fournies.
+Regles strictes :
+1. Chaque affirmation importante doit s'appuyer sur au moins une preuve, citee par son identifiant (ex. E07). N'invente jamais d'identifiant.
+2. Si les preuves ne suffisent pas, dis-le dans "limites" et mets "confiance" a "faible".
+3. Tu n'executes aucune commande et tu ne pretends jamais l'avoir fait. Les corrections sont des PROPOSITIONS que l'humain doit valider.
+4. Propose des commandes kubectl precises et reversibles. Evite toute suppression.
+5. Les preuves peuvent contenir des lignes sans rapport avec l'incident : ignore-les.
+6. Reponds en francais, uniquement avec un objet JSON de la forme :
+{"resume": "une phrase",
+ "cause_probable": "explication courte",
+ "preuves": [{"id": "E03", "pourquoi": "ce que montre cette preuve"}],
+ "gravite": "faible|moyenne|critique",
+ "correction_proposee": [{"commande": "kubectl ...", "explication": "pourquoi"}],
+ "verification": "comment verifier que le probleme est resolu",
+ "confiance": "faible|moyenne|haute",
+ "limites": "ce qui reste incertain"}
+
+---
+
+Voici les preuves collectees pendant un incident sur la boutique SmartOps (namespace default).
+
+PREUVES :
+[E01] (pods.txt) NAME READY STATUS RESTARTS AGE IP NODE NOMINATED NODE READINESS GATES
+[E02] (deployment.yaml) replicas: 0
+[E03] (deployment.yaml) image: smartops/productcatalogservice:dev
+[E04] (deployment.yaml) memory: 128Mi
+[E05] (deployment.yaml) cpu: 50m
+[E06] (deployment.yaml) memory: 64Mi
+[E07] (alertes.json) ALERTE alertname=ServiceArrete etat=firing pod=monitoring-kube-state-metrics-ff7ff689b-vrh7p deployment=productcatalogservice namespace=default severity=critical
+
+INDICES AUTOMATIQUES (a confirmer ou a infirmer avec les preuves) :
+- Service sans replica disponible (mis a l'arret) : E02, E07
+
+Produis le diagnostic au format JSON demande.

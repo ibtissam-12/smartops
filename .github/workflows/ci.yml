@@ -99,7 +99,7 @@ jobs:
     name: Build, scan, publier (${{ matrix.service }})
     timeout-minutes: 30
     runs-on: ubuntu-latest
-    needs: [validate, test-go, test-dotnet]   # on ne construit que si validation ET tests sont verts
+    needs: [validate, test-go, test-dotnet, secrets, smoke-test]   # on ne construit que si validation, tests, secrets et smoke test sont verts
     permissions:
       contents: read
       packages: write                      # nécessaire pour publier sur GHCR

@@ -1,0 +1,5 @@
+﻿deployment.apps/frontend 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+

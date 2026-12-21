@@ -1,0 +1,5 @@
+﻿deployment.apps/currencyservice 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+

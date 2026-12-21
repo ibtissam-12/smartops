@@ -1,0 +1,41 @@
+﻿[
+    {
+        "labels":  {
+                       "alertname":  "KubePodNotReady",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "currencyservice-66c7764958-zx5r7",
+                       "severity":  "warning"
+                   },
+        "annotations":  {
+                            "description":  "Pod default/currencyservice-66c7764958-zx5r7 has been in a non-ready state for longer than 15 minutes on cluster .",
+                            "runbook_url":  "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodnotready",
+                            "summary":  "Pod has been in a non-ready state for more than 15 minutes."
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:16:02.46995813Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "PodNonPret",
+                       "condition":  "false",
+                       "container":  "kube-state-metrics",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "currencyservice-66c7764958-zx5r7",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "critical",
+                       "uid":  "d4ffef42-5703-4bdd-9ea7-7e7f595508ae"
+                   },
+        "annotations":  {
+                            "description":  "Le pod currencyservice-66c7764958-zx5r7 n\u0027est pas prêt depuis plus d\u0027une minute.",
+                            "summary":  "Pod currencyservice-66c7764958-zx5r7 non prêt"
+                        },
+        "state":  "firing",
+        "activeAt":  "2026-12-20T20:15:48.623737498Z",
+        "value":  "1e+00"
+    }
+]

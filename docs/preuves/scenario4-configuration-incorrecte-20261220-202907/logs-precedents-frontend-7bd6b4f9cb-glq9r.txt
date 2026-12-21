@@ -1,0 +1,9 @@
+﻿{"message":"Tracing disabled.","severity":"info","timestamp":"2026-12-20T20:30:35.464550526Z"}
+{"message":"Profiling disabled.","severity":"info","timestamp":"2026-12-20T20:30:35.464876024Z"}
+panic: environment variable "SHOPPING_ASSISTANT_SERVICE_ADDR" not set
+
+goroutine 1 [running]:
+main.mustMapEnv(0x15dfc38d7370, {0xd0161c, 0x1f})
+	/src/main.go:220 +0xb4
+main.main()
+	/src/main.go:139 +0x625

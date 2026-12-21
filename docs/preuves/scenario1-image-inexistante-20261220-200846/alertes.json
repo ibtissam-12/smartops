@@ -1,0 +1,64 @@
+﻿[
+    {
+        "labels":  {
+                       "alertname":  "KubePodNotReady",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "emailservice-57475f7885-76qhh",
+                       "severity":  "warning"
+                   },
+        "annotations":  {
+                            "description":  "Pod default/emailservice-57475f7885-76qhh has been in a non-ready state for longer than 15 minutes on cluster .",
+                            "runbook_url":  "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodnotready",
+                            "summary":  "Pod has been in a non-ready state for more than 15 minutes."
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:09:32.46995813Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "KubeContainerWaiting",
+                       "container":  "server",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "emailservice-57475f7885-76qhh",
+                       "reason":  "ImagePullBackOff",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "warning",
+                       "uid":  "6a0cb4ca-4f5c-4b69-b71c-ba10e5b021c9"
+                   },
+        "annotations":  {
+                            "description":  "pod/emailservice-57475f7885-76qhh in namespace default on container server has been in waiting state for longer than 1 hour. (reason: \"ImagePullBackOff\") on cluster .",
+                            "runbook_url":  "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubecontainerwaiting",
+                            "summary":  "Pod container waiting longer than 1 hour"
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:09:32.46995813Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "PodNonPret",
+                       "condition":  "false",
+                       "container":  "kube-state-metrics",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "emailservice-57475f7885-76qhh",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "critical",
+                       "uid":  "6a0cb4ca-4f5c-4b69-b71c-ba10e5b021c9"
+                   },
+        "annotations":  {
+                            "description":  "Le pod emailservice-57475f7885-76qhh n\u0027est pas prêt depuis plus d\u0027une minute.",
+                            "summary":  "Pod emailservice-57475f7885-76qhh non prêt"
+                        },
+        "state":  "firing",
+        "activeAt":  "2026-12-20T20:09:18.623737498Z",
+        "value":  "1e+00"
+    }
+]

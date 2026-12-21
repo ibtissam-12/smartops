@@ -1,0 +1,53 @@
+Tu es un assistant d'exploitation Kubernetes. Tu diagnostiques un incident en analysant UNIQUEMENT les preuves numerotees fournies.
+Regles strictes :
+1. Chaque affirmation importante doit s'appuyer sur au moins une preuve, citee par son identifiant (ex. E07). N'invente jamais d'identifiant.
+2. Si les preuves ne suffisent pas, dis-le dans "limites" et mets "confiance" a "faible".
+3. Tu n'executes aucune commande et tu ne pretends jamais l'avoir fait. Les corrections sont des PROPOSITIONS que l'humain doit valider.
+4. Propose des commandes kubectl precises et reversibles. Evite toute suppression.
+5. Les preuves peuvent contenir des lignes sans rapport avec l'incident : ignore-les.
+6. Reponds en francais, uniquement avec un objet JSON de la forme :
+{"resume": "une phrase",
+ "cause_probable": "explication courte",
+ "preuves": [{"id": "E03", "pourquoi": "ce que montre cette preuve"}],
+ "gravite": "faible|moyenne|critique",
+ "correction_proposee": [{"commande": "kubectl ...", "explication": "pourquoi"}],
+ "verification": "comment verifier que le probleme est resolu",
+ "confiance": "faible|moyenne|haute",
+ "limites": "ce qui reste incertain"}
+
+---
+
+Voici les preuves collectees pendant un incident sur la boutique SmartOps (namespace default).
+
+PREUVES :
+[E01] (events.txt) 2m17s Normal ScalingReplicaSet deployment/currencyservice Scaled up replica set currencyservice-66c7764958 from 0 to 1
+[E02] (events.txt) 2m17s Normal SuccessfulCreate replicaset/currencyservice-66c7764958 Created pod: currencyservice-66c7764958-zx5r7
+[E03] (events.txt) 47s Normal Created pod/currencyservice-66c7764958-zx5r7 Container created
+[E04] (events.txt) 46s Warning BackOff pod/currencyservice-66c7764958-zx5r7 Back-off restarting failed container server in pod currencyservice-66c7764958-zx5r7_default(d4ffef42-5703-4bdd-9ea7-7e7f595508ae)
+[E05] (events.txt) 46s Warning Unhealthy pod/currencyservice-66c7764958-zx5r7 Readiness probe failed: timeout: failed to connect service "10.244.0.23:7000" within 1s: context deadline exceeded
+[E06] (pods.txt) NAME READY STATUS RESTARTS AGE IP NODE NOMINATED NODE READINESS GATES
+[E07] (pods.txt) currencyservice-66c7764958-zx5r7 0/1 CrashLoopBackOff 4 (47s ago) 2m17s 10.244.0.23 smartops-control-plane <none> <none>
+[E08] (describe-currencyservice-66c7764958-zx5r7.txt) Image: smartops/currencyservice:dev
+[E09] (describe-currencyservice-66c7764958-zx5r7.txt) Reason: CrashLoopBackOff
+[E10] (describe-currencyservice-66c7764958-zx5r7.txt) Last State: Terminated
+[E11] (describe-currencyservice-66c7764958-zx5r7.txt) Reason: OOMKilled
+[E12] (describe-currencyservice-66c7764958-zx5r7.txt) Exit Code: 137
+[E13] (describe-currencyservice-66c7764958-zx5r7.txt) Restart Count: 4
+[E14] (describe-currencyservice-66c7764958-zx5r7.txt) memory: 16Mi
+[E15] (describe-currencyservice-66c7764958-zx5r7.txt) memory: 8Mi
+[E16] (describe-currencyservice-66c7764958-zx5r7.txt) Readiness: grpc <pod>:7000 delay=0s timeout=1s period=10s #success=1 #failure=3
+[E17] (describe-currencyservice-66c7764958-zx5r7.txt) Warning Unhealthy 46s (x7 over 2m15s) kubelet spec.containers{server}: Readiness probe failed: timeout: failed to connect service "10.244.0.23:7000" within 1s: context deadline exceeded
+[E18] (describe-currencyservice-66c7764958-zx5r7.txt) Warning BackOff 46s (x6 over 2m14s) kubelet spec.containers{server}: Back-off restarting failed container server in pod currencyservice-66c7764958-zx5r7_default(d4ffef42-5703-4bdd-9ea7-7e7f595508ae)
+[E19] (logs-currencyservice-7c6d8ffff-z2fwt.txt) (node:1) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+[E20] (logs-currencyservice-7c6d8ffff-z2fwt.txt) (Use `node --trace-deprecation ...` to show where the warning was created)
+[E21] (deployment.yaml) replicas: 1
+[E22] (deployment.yaml) image: smartops/currencyservice:dev
+[E23] (deployment.yaml) cpu: 50m
+[E24] (deployment.yaml) replicas: 2
+[E25] (alertes.json) ALERTE alertname=KubePodNotReady etat=pending pod=currencyservice-66c7764958-zx5r7 namespace=default severity=warning
+[E26] (alertes.json) ALERTE alertname=PodNonPret etat=firing pod=currencyservice-66c7764958-zx5r7 namespace=default severity=critical
+
+INDICES AUTOMATIQUES (a confirmer ou a infirmer avec les preuves) :
+- Memoire insuffisante (conteneur tue par manque de memoire) : E11, E12
+
+Produis le diagnostic au format JSON demande.

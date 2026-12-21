@@ -48,6 +48,20 @@ alertmanager:
         memory: 128Mi
 
 grafana:
+  # Intégration dans l'interface Streamlit (iframe) :
+  #   - allow_embedding autorise l'affichage du dashboard dans une iframe ;
+  #   - l'accès anonyme en lecture (Viewer) évite l'écran de login dans l'iframe.
+  #     Réglage de DÉMO LOCALE uniquement : en production, utiliser SSO / reverse proxy.
+  # Après modification : helm upgrade monitoring prometheus-community/kube-prometheus-stack \
+  #   -n monitoring -f observability/values-kind.yaml --reuse-values
+  grafana.ini:
+    security:
+      allow_embedding: true
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+    auth:
+      disable_login_form: false
   # 256 Mi était trop juste : le conteneur Grafana a été arrêté par manque de mémoire (OOMKilled)
   resources:
     requests:

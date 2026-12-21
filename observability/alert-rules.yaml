@@ -31,6 +31,16 @@ spec:
             summary: "Déploiement {{ $labels.deployment }} incomplet"
             description: "{{ $labels.deployment }} a moins de réplicas disponibles que demandé."
 
+        # Plus aucun réplica disponible : service totalement arrêté
+        - alert: ServiceArrete
+          expr: kube_deployment_status_replicas_available{namespace="default"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Service {{ $labels.deployment }} arrêté"
+            description: "Aucun réplica de {{ $labels.deployment }} n'est disponible depuis plus d'une minute."
+
         # Un conteneur redémarre en boucle
         - alert: RedemarragesRepetes
           expr: increase(kube_pod_container_status_restarts_total{namespace="default"}[10m]) > 2

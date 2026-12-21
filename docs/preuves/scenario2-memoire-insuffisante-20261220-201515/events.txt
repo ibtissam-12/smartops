@@ -1,0 +1,19 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                                  MESSAGE
+8m46s       Normal    Scheduled           pod/emailservice-57475f7885-76qhh       Successfully assigned default/emailservice-57475f7885-76qhh to smartops-control-plane
+8m46s       Normal    ScalingReplicaSet   deployment/emailservice                 Scaled up replica set emailservice-57475f7885 from 0 to 1
+8m46s       Normal    SuccessfulCreate    replicaset/emailservice-57475f7885      Created pod: emailservice-57475f7885-76qhh
+7m7s        Normal    Pulling             pod/emailservice-57475f7885-76qhh       Pulling image "smartops/emailservice:inexistante"
+7m3s        Warning   Failed              pod/emailservice-57475f7885-76qhh       Error: ErrImagePull
+7m3s        Warning   Failed              pod/emailservice-57475f7885-76qhh       Failed to pull image "smartops/emailservice:inexistante": failed to pull and unpack image "docker.io/smartops/emailservice:inexistante": failed to resolve reference "docker.io/smartops/emailservice:inexistante": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+6m37s       Normal    BackOff             pod/emailservice-57475f7885-76qhh       Back-off pulling image "smartops/emailservice:inexistante"
+6m37s       Warning   Failed              pod/emailservice-57475f7885-76qhh       Error: ImagePullBackOff
+6m28s       Normal    SuccessfulDelete    replicaset/emailservice-57475f7885      Deleted pod: emailservice-57475f7885-76qhh
+6m28s       Normal    ScalingReplicaSet   deployment/emailservice                 Scaled down replica set emailservice-57475f7885 from 1 to 0
+2m17s       Normal    ScalingReplicaSet   deployment/currencyservice              Scaled up replica set currencyservice-66c7764958 from 0 to 1
+2m17s       Normal    SuccessfulCreate    replicaset/currencyservice-66c7764958   Created pod: currencyservice-66c7764958-zx5r7
+2m17s       Normal    Scheduled           pod/currencyservice-66c7764958-zx5r7    Successfully assigned default/currencyservice-66c7764958-zx5r7 to smartops-control-plane
+47s         Normal    Started             pod/currencyservice-66c7764958-zx5r7    Container started
+47s         Normal    Created             pod/currencyservice-66c7764958-zx5r7    Container created
+47s         Normal    Pulled              pod/currencyservice-66c7764958-zx5r7    Container image "smartops/currencyservice:dev" already present on machine and can be accessed by the pod
+46s         Warning   BackOff             pod/currencyservice-66c7764958-zx5r7    Back-off restarting failed container server in pod currencyservice-66c7764958-zx5r7_default(d4ffef42-5703-4bdd-9ea7-7e7f595508ae)
+46s         Warning   Unhealthy           pod/currencyservice-66c7764958-zx5r7    Readiness probe failed: timeout: failed to connect service "10.244.0.23:7000" within 1s: context deadline exceeded

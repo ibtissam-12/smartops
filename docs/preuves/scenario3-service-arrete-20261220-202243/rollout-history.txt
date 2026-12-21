@@ -1,0 +1,4 @@
+﻿deployment.apps/productcatalogservice 
+REVISION  CHANGE-CAUSE
+1         <none>
+

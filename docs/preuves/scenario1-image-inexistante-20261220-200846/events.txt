@@ -1,0 +1,9 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                               MESSAGE
+2m16s       Normal    Scheduled           pod/emailservice-57475f7885-76qhh    Successfully assigned default/emailservice-57475f7885-76qhh to smartops-control-plane
+2m16s       Normal    SuccessfulCreate    replicaset/emailservice-57475f7885   Created pod: emailservice-57475f7885-76qhh
+2m16s       Normal    ScalingReplicaSet   deployment/emailservice              Scaled up replica set emailservice-57475f7885 from 0 to 1
+37s         Normal    Pulling             pod/emailservice-57475f7885-76qhh    Pulling image "smartops/emailservice:inexistante"
+33s         Warning   Failed              pod/emailservice-57475f7885-76qhh    Failed to pull image "smartops/emailservice:inexistante": failed to pull and unpack image "docker.io/smartops/emailservice:inexistante": failed to resolve reference "docker.io/smartops/emailservice:inexistante": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+33s         Warning   Failed              pod/emailservice-57475f7885-76qhh    Error: ErrImagePull
+7s          Normal    BackOff             pod/emailservice-57475f7885-76qhh    Back-off pulling image "smartops/emailservice:inexistante"
+7s          Warning   Failed              pod/emailservice-57475f7885-76qhh    Error: ImagePullBackOff

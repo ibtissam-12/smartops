@@ -1,0 +1,23 @@
+[
+  {
+    "labels": {
+      "alertname": "ServiceArrete",
+      "container": "kube-state-metrics",
+      "deployment": "productcatalogservice",
+      "endpoint": "http",
+      "instance": "10.244.0.11:8080",
+      "job": "kube-state-metrics",
+      "namespace": "default",
+      "pod": "monitoring-kube-state-metrics-ff7ff689b-vrh7p",
+      "service": "monitoring-kube-state-metrics",
+      "severity": "critical"
+    },
+    "annotations": {
+      "description": "Aucun réplica de productcatalogservice n'est disponible depuis plus d'une minute.",
+      "summary": "Service productcatalogservice arrêté"
+    },
+    "state": "firing",
+    "activeAt": "2026-12-21T11:23:18.623737498Z",
+    "value": "0e+00"
+  }
+]

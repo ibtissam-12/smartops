@@ -1,0 +1,39 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+22m         Normal    Scheduled           pod/emailservice-57475f7885-76qhh             Successfully assigned default/emailservice-57475f7885-76qhh to smartops-control-plane
+22m         Normal    SuccessfulCreate    replicaset/emailservice-57475f7885            Created pod: emailservice-57475f7885-76qhh
+22m         Normal    ScalingReplicaSet   deployment/emailservice                       Scaled up replica set emailservice-57475f7885 from 0 to 1
+20m         Normal    Pulling             pod/emailservice-57475f7885-76qhh             Pulling image "smartops/emailservice:inexistante"
+20m         Warning   Failed              pod/emailservice-57475f7885-76qhh             Error: ErrImagePull
+20m         Warning   Failed              pod/emailservice-57475f7885-76qhh             Failed to pull image "smartops/emailservice:inexistante": failed to pull and unpack image "docker.io/smartops/emailservice:inexistante": failed to resolve reference "docker.io/smartops/emailservice:inexistante": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+20m         Warning   Failed              pod/emailservice-57475f7885-76qhh             Error: ImagePullBackOff
+20m         Normal    BackOff             pod/emailservice-57475f7885-76qhh             Back-off pulling image "smartops/emailservice:inexistante"
+20m         Normal    SuccessfulDelete    replicaset/emailservice-57475f7885            Deleted pod: emailservice-57475f7885-76qhh
+20m         Normal    ScalingReplicaSet   deployment/emailservice                       Scaled down replica set emailservice-57475f7885 from 1 to 0
+16m         Normal    ScalingReplicaSet   deployment/currencyservice                    Scaled up replica set currencyservice-66c7764958 from 0 to 1
+16m         Normal    Scheduled           pod/currencyservice-66c7764958-zx5r7          Successfully assigned default/currencyservice-66c7764958-zx5r7 to smartops-control-plane
+16m         Normal    SuccessfulCreate    replicaset/currencyservice-66c7764958         Created pod: currencyservice-66c7764958-zx5r7
+14m         Normal    Started             pod/currencyservice-66c7764958-zx5r7          Container started
+14m         Normal    Created             pod/currencyservice-66c7764958-zx5r7          Container created
+14m         Normal    Pulled              pod/currencyservice-66c7764958-zx5r7          Container image "smartops/currencyservice:dev" already present on machine and can be accessed by the pod
+14m         Warning   BackOff             pod/currencyservice-66c7764958-zx5r7          Back-off restarting failed container server in pod currencyservice-66c7764958-zx5r7_default(d4ffef42-5703-4bdd-9ea7-7e7f595508ae)
+14m         Warning   Unhealthy           pod/currencyservice-66c7764958-zx5r7          Readiness probe failed: timeout: failed to connect service "10.244.0.23:7000" within 1s: context deadline exceeded
+13m         Normal    ScalingReplicaSet   deployment/currencyservice                    Scaled down replica set currencyservice-66c7764958 from 1 to 0
+13m         Normal    SuccessfulDelete    replicaset/currencyservice-66c7764958         Deleted pod: currencyservice-66c7764958-zx5r7
+8m40s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-86c796ff85 from 1 to 0
+8m40s       Normal    SuccessfulDelete    replicaset/productcatalogservice-86c796ff85   Deleted pod: productcatalogservice-86c796ff85-cnjsj
+8m40s       Normal    Killing             pod/productcatalogservice-86c796ff85-cnjsj    Stopping container server
+6m23s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled up replica set productcatalogservice-86c796ff85 from 0 to 1
+6m23s       Normal    SuccessfulCreate    replicaset/productcatalogservice-86c796ff85   Created pod: productcatalogservice-86c796ff85-2rm8f
+6m23s       Normal    Scheduled           pod/productcatalogservice-86c796ff85-2rm8f    Successfully assigned default/productcatalogservice-86c796ff85-2rm8f to smartops-control-plane
+6m22s       Normal    Created             pod/productcatalogservice-86c796ff85-2rm8f    Container created
+6m22s       Normal    Started             pod/productcatalogservice-86c796ff85-2rm8f    Container started
+6m22s       Normal    Pulled              pod/productcatalogservice-86c796ff85-2rm8f    Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod
+6m21s       Warning   Unhealthy           pod/productcatalogservice-86c796ff85-2rm8f    Readiness probe failed: timeout: failed to connect service "10.244.0.24:3550" within 1s: context deadline exceeded
+2m16s       Normal    ScalingReplicaSet   deployment/frontend                           Scaled up replica set frontend-7bd6b4f9cb from 0 to 1
+2m16s       Normal    SuccessfulCreate    replicaset/frontend-7bd6b4f9cb                Created pod: frontend-7bd6b4f9cb-glq9r
+2m16s       Normal    Scheduled           pod/frontend-7bd6b4f9cb-glq9r                 Successfully assigned default/frontend-7bd6b4f9cb-glq9r to smartops-control-plane
+48s         Warning   Unhealthy           pod/frontend-7bd6b4f9cb-glq9r                 Readiness probe failed: Get "http://10.244.0.25:8080/_healthz": dial tcp 10.244.0.25:8080: connect: connection refused
+48s         Normal    Started             pod/frontend-7bd6b4f9cb-glq9r                 Container started
+48s         Normal    Created             pod/frontend-7bd6b4f9cb-glq9r                 Container created
+48s         Normal    Pulled              pod/frontend-7bd6b4f9cb-glq9r                 Container image "smartops/frontend:dev" already present on machine and can be accessed by the pod
+46s         Warning   BackOff             pod/frontend-7bd6b4f9cb-glq9r                 Back-off restarting failed container server in pod frontend-7bd6b4f9cb-glq9r_default(ed89c786-bcf6-4019-b02b-beac2c0f5ab4)

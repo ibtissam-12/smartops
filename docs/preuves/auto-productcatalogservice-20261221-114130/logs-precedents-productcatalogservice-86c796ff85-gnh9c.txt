@@ -1,0 +1,1 @@
+Error from server (BadRequest): previous terminated container "server" in pod "productcatalogservice-86c796ff85-gnh9c" not found

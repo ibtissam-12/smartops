@@ -1,0 +1,4 @@
+﻿{"timestamp": 1797792616.4866486, "severity": "INFO", "name": "emailservice-server", "message": "starting the email service in dummy mode."}
+{"timestamp": 1797792616.486842, "severity": "INFO", "name": "emailservice-server", "message": "Profiler disabled."}
+{"timestamp": 1797792616.4869623, "severity": "INFO", "name": "emailservice-server", "message": "Tracing disabled."}
+{"timestamp": 1797792616.4986498, "severity": "INFO", "name": "emailservice-server", "message": "listening on port: 8080"}

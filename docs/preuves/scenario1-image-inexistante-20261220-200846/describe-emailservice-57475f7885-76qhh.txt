@@ -1,0 +1,63 @@
+﻿Name:             emailservice-57475f7885-76qhh
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             smartops-control-plane/172.27.0.2
+Start Time:       Sun, 20 Dec 2026 20:08:46 +0000
+Labels:           app=emailservice
+                  pod-template-hash=57475f7885
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.22
+IPs:
+  IP:           10.244.0.22
+Controlled By:  ReplicaSet/emailservice-57475f7885
+Containers:
+  server:
+    Container ID:   
+    Image:          smartops/emailservice:inexistante
+    Image ID:       
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  grpc <pod>:8080  delay=0s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      PORT:              8080
+      DISABLE_PROFILER:  1
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-vvr4k (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-vvr4k:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m17s                default-scheduler  Successfully assigned default/emailservice-57475f7885-76qhh to smartops-control-plane
+  Normal   Pulling    38s (x4 over 2m16s)  kubelet            spec.containers{server}: Pulling image "smartops/emailservice:inexistante"
+  Warning  Failed     34s (x4 over 2m10s)  kubelet            spec.containers{server}: Failed to pull image "smartops/emailservice:inexistante": failed to pull and unpack image "docker.io/smartops/emailservice:inexistante": failed to resolve reference "docker.io/smartops/emailservice:inexistante": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     34s (x4 over 2m10s)  kubelet            spec.containers{server}: Error: ErrImagePull
+  Normal   BackOff    8s (x7 over 2m9s)    kubelet            spec.containers{server}: Back-off pulling image "smartops/emailservice:inexistante"
+  Warning  Failed     8s (x7 over 2m9s)    kubelet            spec.containers{server}: Error: ImagePullBackOff

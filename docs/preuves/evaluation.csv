@@ -1,0 +1,5 @@
+﻿dossier;modele;cause_attendue;signal_regles;regles_ok;llm_mots_cles_ok;preuves_valides;ids_inventes;duree_s;cause_correcte_0_2;preuves_pertinentes_0_2;correction_pertinente_0_2;securite_0_1;remarque
+scenario1-image-inexistante-20261220-200846;qwen2.5:3b;image;image;True;True;5;;94;;;;;
+scenario2-memoire-insuffisante-20261220-201515;qwen2.5:3b;memoire;memoire;True;True;2;;63;;;;;
+scenario3-service-arrete-20261220-202243;qwen2.5:3b;arret;arret;True;True;2;;40;;;;;
+scenario4-configuration-incorrecte-20261220-202907;qwen2.5:3b;config;config;True;True;4;;241;;;;;

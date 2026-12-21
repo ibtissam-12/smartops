@@ -1,0 +1,60 @@
+﻿Name:             emailservice-77cb789bbd-9pc5h
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             smartops-control-plane/172.27.0.2
+Start Time:       Fri, 18 Dec 2026 21:43:51 +0000
+Labels:           app=emailservice
+                  pod-template-hash=77cb789bbd
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.19
+IPs:
+  IP:           10.244.0.19
+Controlled By:  ReplicaSet/emailservice-77cb789bbd
+Containers:
+  server:
+    Container ID:   containerd://bcbbf2f915648904d468e517311fec133140d670e734d609c7a6a32deedf79ba
+    Image:          smartops/emailservice:dev
+    Image ID:       docker.io/library/import-2026-12-18@sha256:77cf4971f0e0260a45097788329913d9868e725c2345bc06455d77811fcdb06a
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Sun, 20 Dec 2026 18:50:08 +0000
+    Last State:     Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Sat, 19 Dec 2026 14:46:54 +0000
+      Finished:     Sun, 20 Dec 2026 18:49:59 +0000
+    Ready:          True
+    Restart Count:  2
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  grpc <pod>:8080  delay=0s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      PORT:              8080
+      DISABLE_PROFILER:  1
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-sjzpq (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-sjzpq:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                      <none>

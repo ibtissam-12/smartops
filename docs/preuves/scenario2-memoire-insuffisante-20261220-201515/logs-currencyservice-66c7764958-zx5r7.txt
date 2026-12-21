@@ -1,0 +1,1 @@
+﻿{"severity":"info","time":1797797805607,"pid":1,"hostname":"currencyservice-66c7764958-zx5r7","name":"currencyservice-server","message":"Profiler disabled."}

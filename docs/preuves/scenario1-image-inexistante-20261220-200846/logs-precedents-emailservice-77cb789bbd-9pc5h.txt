@@ -1,0 +1,11 @@
+﻿{"timestamp": 1797691623.2822423, "severity": "INFO", "name": "emailservice-server", "message": "starting the email service in dummy mode."}
+{"timestamp": 1797691623.2824948, "severity": "INFO", "name": "emailservice-server", "message": "Profiler disabled."}
+{"timestamp": 1797691623.2826214, "severity": "INFO", "name": "emailservice-server", "message": "Tracing disabled."}
+{"timestamp": 1797691623.2959657, "severity": "INFO", "name": "emailservice-server", "message": "listening on port: 8080"}
+{"timestamp": 1797694861.426707, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to sherriflores@example.org has been received."}
+{"timestamp": 1797694861.4305568, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to jharvey@example.org has been received."}
+{"timestamp": 1797694873.9394448, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to oparker@example.net has been received."}
+{"timestamp": 1797694885.1097236, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to smithjames@example.com has been received."}
+{"timestamp": 1797694973.439187, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to sdavis@example.net has been received."}
+{"timestamp": 1797694974.6201618, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to nicolewatson@example.net has been received."}
+{"timestamp": 1797694975.285555, "severity": "INFO", "name": "emailservice-server", "message": "A request to send order confirmation email to johnsonjon@example.org has been received."}

@@ -1,0 +1,36 @@
+{
+  "resume": "Le service productcatalogservice est mis à l'arrêt car il n'a plus de répliques disponibles.",
+  "cause_probable": "Le service productcatalogservice n'a plus de répliques disponibles dans le namespace default.",
+  "preuves": [
+    {
+      "id": "E01",
+      "pourquoi": "La suppression de la réplica set productcatalogservice-86c796ff85 a été signalée."
+    },
+    {
+      "id": "E02",
+      "pourquoi": "La réplica set productcatalogservice-86c796ff85 a été réduite à 0."
+    },
+    {
+      "id": "E04",
+      "pourquoi": "La réplica set productcatalogservice-86c796ff85 a été rétablie à 1."
+    },
+    {
+      "id": "E14",
+      "pourquoi": "La configuration de la deployment productcatalogservice indique 1 réplique."
+    },
+    {
+      "id": "E17",
+      "pourquoi": "Une alerte ServiceArrete a été déclenchée avec un état de firing."
+    }
+  ],
+  "gravite": "faible",
+  "correction_proposee": [
+    {
+      "commande": "kubectl scale deployment/productcatalogservice --replicas=1",
+      "explication": "Rétablit le nombre de répliques à 1 pour le service productcatalogservice."
+    }
+  ],
+  "verification": "Vérifier que le service productcatalogservice est bien à 1 réplique en utilisant la commande kubectl get deployment productcatalogservice.",
+  "confiance": "faible",
+  "limites": "Il est possible que d'autres facteurs soient en jeu, comme des erreurs de configuration ou des problèmes de communication inter-service."
+}

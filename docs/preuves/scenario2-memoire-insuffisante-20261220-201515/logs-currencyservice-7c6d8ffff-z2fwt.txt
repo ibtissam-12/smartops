@@ -1,0 +1,6 @@
+﻿{"severity":"info","time":1797792609977,"pid":1,"hostname":"currencyservice-7c6d8ffff-z2fwt","name":"currencyservice-server","message":"Profiler disabled."}
+{"severity":"info","time":1797792610927,"pid":1,"hostname":"currencyservice-7c6d8ffff-z2fwt","name":"currencyservice-server","message":"Tracing disabled."}
+{"severity":"info","time":1797792612660,"pid":1,"hostname":"currencyservice-7c6d8ffff-z2fwt","name":"currencyservice-server","message":"Starting gRPC server on port 7000..."}
+(node:1) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"severity":"info","time":1797792612752,"pid":1,"hostname":"currencyservice-7c6d8ffff-z2fwt","name":"currencyservice-server","message":"CurrencyService gRPC server started on port 7000"}

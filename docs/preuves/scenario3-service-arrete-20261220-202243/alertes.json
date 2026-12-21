@@ -1,0 +1,44 @@
+﻿[
+    {
+        "labels":  {
+                       "alertname":  "ServiceArrete",
+                       "container":  "kube-state-metrics",
+                       "deployment":  "productcatalogservice",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "monitoring-kube-state-metrics-ff7ff689b-vrh7p",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "critical"
+                   },
+        "annotations":  {
+                            "description":  "Aucun réplica de productcatalogservice n\u0027est disponible depuis plus d\u0027une minute.",
+                            "summary":  "Service productcatalogservice arrêté"
+                        },
+        "state":  "firing",
+        "activeAt":  "2026-12-20T20:23:18.623737498Z",
+        "value":  "0e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "RedemarragesRepetes",
+                       "container":  "server",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "currencyservice-66c7764958-zx5r7",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "warning",
+                       "uid":  "d4ffef42-5703-4bdd-9ea7-7e7f595508ae"
+                   },
+        "annotations":  {
+                            "description":  "Le conteneur server du pod currencyservice-66c7764958-zx5r7 a redémarré plus de 2 fois en 10 minutes.",
+                            "summary":  "Redémarrages répétés : currencyservice-66c7764958-zx5r7"
+                        },
+        "state":  "firing",
+        "activeAt":  "2026-12-20T20:17:18.623737498Z",
+        "value":  "2.6666666666666665e+00"
+    }
+]

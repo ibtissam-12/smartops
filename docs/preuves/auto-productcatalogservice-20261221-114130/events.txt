@@ -1,0 +1,7 @@
+HEURE TYPE REASON OBJET MESSAGE
+11:39:37 Normal Killing pod/productcatalogservice-86c796ff85-vqxrf Stopping container server
+11:39:37 Normal SuccessfulDelete replicaset/productcatalogservice-86c796ff85 Deleted pod: productcatalogservice-86c796ff85-vqxrf
+11:39:37 Normal ScalingReplicaSet deployment/productcatalogservice Scaled down replica set productcatalogservice-86c796ff85 from 1 to 0
+11:41:30 Normal Scheduled pod/productcatalogservice-86c796ff85-gnh9c Successfully assigned default/productcatalogservice-86c796ff85-gnh9c to smartops-control-plane
+11:41:30 Normal SuccessfulCreate replicaset/productcatalogservice-86c796ff85 Created pod: productcatalogservice-86c796ff85-gnh9c
+11:41:30 Normal ScalingReplicaSet deployment/productcatalogservice Scaled up replica set productcatalogservice-86c796ff85 from 0 to 1

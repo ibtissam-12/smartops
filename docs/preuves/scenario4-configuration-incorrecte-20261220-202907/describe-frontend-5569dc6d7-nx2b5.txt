@@ -1,0 +1,69 @@
+﻿Name:             frontend-5569dc6d7-nx2b5
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             smartops-control-plane/172.27.0.2
+Start Time:       Fri, 18 Dec 2026 21:43:52 +0000
+Labels:           app=frontend
+                  pod-template-hash=5569dc6d7
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.16
+IPs:
+  IP:           10.244.0.16
+Controlled By:  ReplicaSet/frontend-5569dc6d7
+Containers:
+  server:
+    Container ID:   containerd://2e5c58ee8ae2ba25748dff6a895ca05f09f003d95e8e0f6ec3e5137709c3d786
+    Image:          smartops/frontend:dev
+    Image ID:       docker.io/library/import-2026-12-18@sha256:5fe62ea2d76ba494f261ceec11837ee7af47a2958528c6bbb611d4844c18ddac
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Sun, 20 Dec 2026 18:50:08 +0000
+    Last State:     Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Sat, 19 Dec 2026 14:46:55 +0000
+      Finished:     Sun, 20 Dec 2026 18:49:59 +0000
+    Ready:          True
+    Restart Count:  2
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      25m
+      memory:   32Mi
+    Readiness:  http-get http://:8080/_healthz delay=0s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      ENV_PLATFORM:                     local
+      PORT:                             8080
+      PRODUCT_CATALOG_SERVICE_ADDR:     productcatalogservice:3550
+      CURRENCY_SERVICE_ADDR:            currencyservice:7000
+      CART_SERVICE_ADDR:                cartservice:7070
+      RECOMMENDATION_SERVICE_ADDR:      recommendationservice:8080
+      SHIPPING_SERVICE_ADDR:            shippingservice:50051
+      CHECKOUT_SERVICE_ADDR:            checkoutservice:5050
+      AD_SERVICE_ADDR:                  adservice:9555
+      SHOPPING_ASSISTANT_SERVICE_ADDR:  shoppingassistantservice:80
+      ENABLE_PROFILER:                  0
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-pc2xv (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-pc2xv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                      <none>

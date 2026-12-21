@@ -1,0 +1,85 @@
+﻿[
+    {
+        "labels":  {
+                       "alertname":  "KubePodCrashLooping",
+                       "container":  "server",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "frontend-7bd6b4f9cb-glq9r",
+                       "reason":  "CrashLoopBackOff",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "warning",
+                       "uid":  "ed89c786-bcf6-4019-b02b-beac2c0f5ab4"
+                   },
+        "annotations":  {
+                            "description":  "Pod default/frontend-7bd6b4f9cb-glq9r (server) is in waiting state (reason: \"CrashLoopBackOff\") on cluster .",
+                            "runbook_url":  "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodcrashlooping",
+                            "summary":  "Pod is crash looping."
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:30:02.46995813Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "KubePodNotReady",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "frontend-7bd6b4f9cb-glq9r",
+                       "severity":  "warning"
+                   },
+        "annotations":  {
+                            "description":  "Pod default/frontend-7bd6b4f9cb-glq9r has been in a non-ready state for longer than 15 minutes on cluster .",
+                            "runbook_url":  "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodnotready",
+                            "summary":  "Pod has been in a non-ready state for more than 15 minutes."
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:30:02.46995813Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "PodNonPret",
+                       "condition":  "false",
+                       "container":  "kube-state-metrics",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "frontend-7bd6b4f9cb-glq9r",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "critical",
+                       "uid":  "ed89c786-bcf6-4019-b02b-beac2c0f5ab4"
+                   },
+        "annotations":  {
+                            "description":  "Le pod frontend-7bd6b4f9cb-glq9r n\u0027est pas prêt depuis plus d\u0027une minute.",
+                            "summary":  "Pod frontend-7bd6b4f9cb-glq9r non prêt"
+                        },
+        "state":  "firing",
+        "activeAt":  "2026-12-20T20:29:48.623737498Z",
+        "value":  "1e+00"
+    },
+    {
+        "labels":  {
+                       "alertname":  "RedemarragesRepetes",
+                       "container":  "server",
+                       "endpoint":  "http",
+                       "instance":  "10.244.0.10:8080",
+                       "job":  "kube-state-metrics",
+                       "namespace":  "default",
+                       "pod":  "frontend-7bd6b4f9cb-glq9r",
+                       "service":  "monitoring-kube-state-metrics",
+                       "severity":  "warning",
+                       "uid":  "ed89c786-bcf6-4019-b02b-beac2c0f5ab4"
+                   },
+        "annotations":  {
+                            "description":  "Le conteneur server du pod frontend-7bd6b4f9cb-glq9r a redémarré plus de 2 fois en 10 minutes.",
+                            "summary":  "Redémarrages répétés : frontend-7bd6b4f9cb-glq9r"
+                        },
+        "state":  "pending",
+        "activeAt":  "2026-12-20T20:30:48.623737498Z",
+        "value":  "2.875891726115074e+00"
+    }
+]

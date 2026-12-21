@@ -1,0 +1,14 @@
+﻿NAME                                     READY   STATUS             RESTARTS       AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+adservice-86bb4f9f54-kq6vt               1/1     Running            2 (101m ago)   46h     10.244.0.15   smartops-control-plane   <none>           <none>
+cartservice-876779577-rqmgj              1/1     Running            2 (101m ago)   46h     10.244.0.14   smartops-control-plane   <none>           <none>
+checkoutservice-79d746d68c-gmr7r         1/1     Running            2 (101m ago)   46h     10.244.0.7    smartops-control-plane   <none>           <none>
+currencyservice-7c6d8ffff-z2fwt          1/1     Running            2 (101m ago)   46h     10.244.0.12   smartops-control-plane   <none>           <none>
+emailservice-77cb789bbd-9pc5h            1/1     Running            2 (101m ago)   46h     10.244.0.19   smartops-control-plane   <none>           <none>
+frontend-5569dc6d7-82857                 1/1     Running            2 (101m ago)   46h     10.244.0.11   smartops-control-plane   <none>           <none>
+frontend-5569dc6d7-nx2b5                 1/1     Running            2 (101m ago)   46h     10.244.0.16   smartops-control-plane   <none>           <none>
+frontend-7bd6b4f9cb-glq9r                0/1     CrashLoopBackOff   4 (48s ago)    2m16s   10.244.0.25   smartops-control-plane   <none>           <none>
+paymentservice-789848c4bc-wqmhh          1/1     Running            2 (101m ago)   46h     10.244.0.9    smartops-control-plane   <none>           <none>
+productcatalogservice-86c796ff85-2rm8f   1/1     Running            0              6m23s   10.244.0.24   smartops-control-plane   <none>           <none>
+recommendationservice-6f86db8ccd-vflzp   1/1     Running            2 (101m ago)   46h     10.244.0.18   smartops-control-plane   <none>           <none>
+redis-cart-679b5b5f7f-gd7qn              1/1     Running            2 (101m ago)   46h     10.244.0.8    smartops-control-plane   <none>           <none>
+shippingservice-6dd7c6d49d-vjh5b         1/1     Running            2 (101m ago)   46h     10.244.0.13   smartops-control-plane   <none>           <none>

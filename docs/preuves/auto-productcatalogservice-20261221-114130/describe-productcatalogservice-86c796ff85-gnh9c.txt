@@ -1,0 +1,62 @@
+Name:             productcatalogservice-86c796ff85-gnh9c
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             smartops-control-plane/172.27.0.2
+Start Time:       Mon, 21 Dec 2026 11:41:30 +0000
+Labels:           app=productcatalogservice
+                  pod-template-hash=86c796ff85
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.23
+IPs:
+  IP:           10.244.0.23
+Controlled By:  ReplicaSet/productcatalogservice-86c796ff85
+Containers:
+  server:
+    Container ID:   containerd://6237da6238774329fdb9d00ea9bb41f7a45927a21b1e27df77df2e1b83e5a408
+    Image:          smartops/productcatalogservice:dev
+    Image ID:       docker.io/library/import-2026-12-18@sha256:aac23d9de93f3d0828465d12617f876a31699fb6c1f2c39c0cfa970cd5fc10b2
+    Port:           3550/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Mon, 21 Dec 2026 11:41:32 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  grpc <pod>:3550  delay=0s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      PORT:              3550
+      DISABLE_PROFILER:  1
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-mqrdz (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-mqrdz:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age              From               Message
+  ----     ------     ----             ----               -------
+  Normal   Scheduled  6s               default-scheduler  Successfully assigned default/productcatalogservice-86c796ff85-gnh9c to smartops-control-plane
+  Normal   Pulled     5s               kubelet            spec.containers{server}: Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod
+  Normal   Created    5s               kubelet            spec.containers{server}: Container created
+  Normal   Started    4s               kubelet            spec.containers{server}: Container started
+  Warning  Unhealthy  2s (x2 over 3s)  kubelet            spec.containers{server}: Readiness probe failed: timeout: failed to connect service "10.244.0.23:3550" within 1s: context deadline exceeded

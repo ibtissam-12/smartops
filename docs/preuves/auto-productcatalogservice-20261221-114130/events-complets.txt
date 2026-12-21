@@ -1,0 +1,20 @@
+LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+19m         Normal    Killing             pod/productcatalogservice-86c796ff85-2rm8f    Stopping container server
+19m         Normal    SuccessfulDelete    replicaset/productcatalogservice-86c796ff85   Deleted pod: productcatalogservice-86c796ff85-2rm8f
+15m         Warning   Unhealthy           pod/cartservice-876779577-rqmgj               Readiness probe failed: timeout: health rpc did not complete within 1s
+15m         Warning   Unhealthy           pod/adservice-86bb4f9f54-kq6vt                Readiness probe failed: timeout: health rpc did not complete within 1s
+14m         Warning   Unhealthy           pod/paymentservice-789848c4bc-wqmhh           Readiness probe failed: timeout: health rpc did not complete within 1s
+14m         Normal    SuccessfulCreate    replicaset/productcatalogservice-86c796ff85   Created pod: productcatalogservice-86c796ff85-vqxrf
+14m         Normal    Scheduled           pod/productcatalogservice-86c796ff85-vqxrf    Successfully assigned default/productcatalogservice-86c796ff85-vqxrf to smartops-control-plane
+14m         Normal    Pulled              pod/productcatalogservice-86c796ff85-vqxrf    Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod
+14m         Normal    Created             pod/productcatalogservice-86c796ff85-vqxrf    Container created
+14m         Normal    Started             pod/productcatalogservice-86c796ff85-vqxrf    Container started
+14m         Warning   Unhealthy           pod/productcatalogservice-86c796ff85-vqxrf    Readiness probe failed: timeout: failed to connect service "10.244.0.22:3550" within 1s: context deadline exceeded
+115s        Normal    Killing             pod/productcatalogservice-86c796ff85-vqxrf    Stopping container server
+115s        Normal    SuccessfulDelete    replicaset/productcatalogservice-86c796ff85   Deleted pod: productcatalogservice-86c796ff85-vqxrf
+115s        Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-86c796ff85 from 1 to 0
+2s          Normal    Scheduled           pod/productcatalogservice-86c796ff85-gnh9c    Successfully assigned default/productcatalogservice-86c796ff85-gnh9c to smartops-control-plane
+2s          Normal    SuccessfulCreate    replicaset/productcatalogservice-86c796ff85   Created pod: productcatalogservice-86c796ff85-gnh9c
+2s          Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled up replica set productcatalogservice-86c796ff85 from 0 to 1
+1s          Normal    Created             pod/productcatalogservice-86c796ff85-gnh9c    Container created
+1s          Normal    Pulled              pod/productcatalogservice-86c796ff85-gnh9c    Container image "smartops/productcatalogservice:dev" already present on machine and can be accessed by the pod

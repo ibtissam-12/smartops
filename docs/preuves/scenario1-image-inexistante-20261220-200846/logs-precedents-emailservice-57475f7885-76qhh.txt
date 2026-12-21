@@ -1,0 +1,8 @@
+﻿kubectl : Error from server (BadRequest): previous terminated container "server" in pod 
+"emailservice-57475f7885-76qhh" not found
+Au caractère C:\Users\PC\Documents\Projets\smartops\chaos\panne.ps1:67 : 9
++         kubectl logs $p --previous --tail=80 2>&1   | Out-File -Encod ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error from serv...6qhh" not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

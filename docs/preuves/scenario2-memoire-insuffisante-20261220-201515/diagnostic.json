@@ -1,0 +1,24 @@
+{
+  "resume": "Le pod currencyservice-66c7764958-zx5r7 est dans un état CrashLoopBackOff et a été arrêté par manque de mémoire.",
+  "cause_probable": "Le conteneur du pod a été arrêté par manque de mémoire.",
+  "preuves": [
+    {
+      "id": "E11",
+      "pourquoi": "Le conteneur a été arrêté par manque de mémoire"
+    },
+    {
+      "id": "E12",
+      "pourquoi": "Le conteneur a été arrêté par manque de mémoire"
+    }
+  ],
+  "gravite": "faible",
+  "correction_proposee": [
+    {
+      "commande": "kubectl edit deployment currencyservice",
+      "explication": "Modifie la configuration du déploiement pour augmenter la quantité de mémoire allouée au conteneur"
+    }
+  ],
+  "verification": "Vérifiez que le conteneur est maintenant lancé correctement en exécutant kubectl logs currencyservice-66c7764958-zx5r7",
+  "confiance": "faible",
+  "limites": "Il est possible que d'autres problèmes soient en jeu, comme des erreurs de configuration ou des problèmes de réseau."
+}
